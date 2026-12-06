@@ -1,0 +1,23 @@
+name: unpack
+on:
+  push:
+    paths: ['*web.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack site
+        run: |
+          z=$(ls *web.zip 2>/dev/null | head -1)
+          if [ -z "$z" ]; then echo none; exit 0; fi
+          unzip -oq "$z"
+          rm -f "$z"
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "site files"
+          git push
