@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a1512">
+<title>واعي</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="واعي">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="brand"><span class="dot"></span><span>واعي</span></div>
+    <div style="display:flex;gap:10px;align-items:center"><div id="topmeta">—</div><button class="iconbtn" data-go="settings" style="width:32px;height:32px">⚙</button></div>
+  </header>
+
+  <main id="screens">
+
+    <section class="screen active" id="s-home">
+      <div class="greet" id="greet">أهلاً</div>
+      <div class="datebar" id="datebar"></div>
+      <div class="nextcard">
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="rbg" cx="60" cy="60" r="52"></circle>
+            <circle class="rfg" id="ringfg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ringtext">
+            <div class="pname" id="nextName">—</div>
+            <div class="ptime" id="nextTime">—</div>
+          </div>
+        </div>
+        <div class="nextinfo">
+          <div class="lbl">الصلاة القادمة</div>
+          <div class="cd" id="countdown">—</div>
+          <div class="sub" id="nextSub">—</div>
+        </div>
+      </div>
+      <div class="card" id="locBanner" style="display:none"><div class="k">المواقيت دلوقتي على الإسكندرية (افتراضي)</div><div class="chips" style="margin-top:8px"><button id="btnLoc2">حدّد موقعي</button><button id="btnCity2">اختار مدينة</button></div></div>
+
+      <div class="timesrow" id="todayRow"></div>
+
+      <div class="grid2">
+        <button class="tile" data-go="quran">
+          <div class="ticon">۩</div>
+          <div class="tt">القرآن</div>
+          <div class="ts" id="lastRead">ابدأ من الفاتحة</div>
+        </button>
+        <button class="tile" data-go="block">
+          <div class="ticon">⛨</div>
+          <div class="tt">الحجب</div>
+          <div class="ts" id="blockHome">—</div>
+        </button>
+        <button class="tile" data-go="salah">
+          <div class="ticon">☾</div>
+          <div class="tt">مواقيت الصلاة</div>
+          <div class="ts" id="locHome">—</div>
+        </button>
+        <button class="tile" data-go="hadith">
+          <div class="ticon">❝</div>
+          <div class="tt">الحديث</div>
+          <div class="ts">أحاديث صحيحة فقط</div>
+        </button>
+        <button class="tile" data-go="morning"><div class="ticon">☀</div><div class="tt">أذكار الصباح</div><div class="ts">مع المصدر</div></button>
+        <button class="tile" data-go="evening"><div class="ticon">☾</div><div class="tt">أذكار المساء</div><div class="ts">مع المصدر</div></button>
+        <button class="tile" data-go="duas"><div class="ticon">✋</div><div class="tt">أدعية</div><div class="ts">من القرآن الكريم</div></button>
+        <button class="tile" data-go="settings"><div class="ticon">⚙</div><div class="tt">الإعدادات</div><div class="ts">فاتح / داكن</div></button>
+        <button class="tile" data-go="chat">
+          <div class="ticon">✦</div>
+          <div class="tt">كلّم واعي</div>
+          <div class="ts">اسألني أي حاجة</div>
+        </button>
+      </div>
+
+      <div class="verse" id="dailyVerse"></div>
+    </section>
+
+    <section class="screen" id="s-quran">
+      <div class="shead">
+        <h1>القرآن الكريم</h1>
+        <div class="sub">١١٤ سورة · ٦٢٣٦ آية</div>
+      </div>
+      <div class="searchwrap">
+        <input id="qsearch" type="search" placeholder="دوّر على سورة…" autocomplete="off">
+      </div>
+      <div class="surahlist" id="surahList"></div>
+    </section>
+
+    <section class="screen" id="s-salah">
+      <div class="shead">
+        <h1>مواقيت الصلاة</h1>
+        <div class="sub" id="salahLoc">—</div>
+      </div>
+
+      <div class="card">
+        <div class="cardrow">
+          <div>
+            <div class="k">المكان</div>
+            <div class="v" id="locName">مش محدد</div>
+          </div>
+          <button class="btn small" id="btnLoc">حدّد موقعي</button>
+        </div>
+        <div class="k" style="margin-top:10px">أو اختار الدولة والمدينة</div>
+        <select id="countrySel" class="sel"></select>
+        <select id="citySel" class="sel" style="margin-top:8px"></select>
+      </div>
+
+      <div class="card" id="salahTable"></div>
+
+      <div class="card webnote"><div class="k">تنبيه الأذان</div><div class="hint">تنبيه الأذان وصوته مش متاحين في نسخة الآيفون، لأن المتصفح مش بيقدر يشغّل منبّه في ميعاده والتطبيق مقفول. المواقيت والعدّاد شغالين وانت فاتح التطبيق.</div></div>
+      <div class="card droid">
+        <div class="cardrow">
+          <div>
+            <div class="k">تنبيه الأذان</div>
+            <div class="v" id="notifState">—</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="notifToggle"><span></span></label>
+        </div>
+        <div class="hint">هيوصلك إشعار باسم الصلاة في ميعادها بالظبط، حتى لو التطبيق مقفول.</div>
+      </div>
+
+      <div class="card">
+        <div class="k">طريقة الحساب</div>
+        <select id="methodSel" class="sel"></select>
+        <div class="hint">الهيئة المصرية العامة للمساحة هي الافتراضية لمصر.</div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-block">
+      <div class="shead">
+        <h1>الحجب</h1>
+        <div class="sub">من غير في بي إن خالص</div>
+      </div>
+
+      <div class="card webnote"><div class="k">الحجب على الآيفون</div><div class="hint">الحجب الكامل (متصفح واعي المحمي وإعداد الـ دي إن إس الخاص) متاح في نسخة الأندرويد بس. على الآيفون استخدم فلتر النظام: الإعدادات ← مدة استخدام الجهاز ← قيود المحتوى والخصوصية ← قيود المحتوى ← محتوى الويب ← تحديد مواقع البالغين.</div></div>
+      <div class="card statuscard droid" id="dnsCard">
+        <div class="statusline"><span class="pulse" id="dnsPulse"></span><span id="dnsTitle">بتحقق…</span></div>
+        <div class="hint" id="dnsHint">—</div>
+        <button class="btn wide" id="btnDns">افتح إعداد الـ دي إن إس الخاص</button>
+      </div>
+
+      <div class="card droid">
+        <div class="cardrow">
+          <div>
+            <div class="k">المتصفح المحمي</div>
+            <div class="v">المواقع المحجوبة متقفلش خالص</div>
+          </div>
+          <button class="btn small" id="btnBrowser">افتح</button>
+        </div>
+        <div class="hint">متصفح جوه واعي بيمنع المواقع دي قبل ما تفتح. تقدر تكتب أي لينك أو تدوّر.</div>
+      </div>
+
+      <div class="card droid">
+        <div class="cardrow">
+          <div><div class="k">محاولات اتحجبت</div><div class="v" id="blockCount">٠</div></div>
+          <button class="btn small ghost" id="btnResetCount">تصفير</button>
+        </div>
+      </div>
+
+      <div class="card droid">
+        <div class="k">مواقع زيادة تحجبها</div>
+        <div class="addrow">
+          <input id="customInput" placeholder="example.com" dir="ltr">
+          <button class="btn small" id="btnAddCustom">زوّد</button>
+        </div>
+        <div class="chips" id="customList"></div>
+      </div>
+
+      <div class="card droid">
+        <div class="k">إزاي الحجب شغال</div>
+        <div class="hint">
+          ١. متصفح واعي: بيمنع أكتر من ١٢٠ ألف موقع إباحي قبل ما الصفحة تفتح.<br>
+          ٢. الـ دي إن إس الخاص: فلتر على مستوى الموبايل كله، بيمنع المواقع في كل التطبيقات والمتصفحات. بيتظبط مرة واحدة من الإعدادات، ومفيش في بي إن.
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-hadith">
+      <div class="shead"><h1>الحديث الشريف</h1><div class="sub">أحاديث صحيحة فقط، مع الكتاب ورقم الحديث والدرجة</div></div>
+      <div id="hCrumb" class="hint"></div>
+      <div class="searchwrap" id="hSearchWrap" style="display:none"><input id="hSearch" type="search" placeholder="دوّر في نص الحديث…" autocomplete="off"></div>
+      <div class="surahlist" id="hList"></div>
+      <div class="cardrow" id="hPager" style="margin-top:12px;display:none"><button class="btn ghost small" id="hPrev">السابق</button><div class="rpos" id="hPos"></div><button class="btn ghost small" id="hNext">التالي</button></div>
+      <div class="hint" id="hNote">البخاري ومسلم: كل أحاديثهما صحيحة باتفاق العلماء. باقي الكتب: بنعرض بس الأحاديث اللي الألباني حكم عليها "صحيح" ومفيش عالم تاني ضعّفها في المصدر. مسند أحمد مش موجود لأن مفيش مصدر موثوق بدرجات كاملة ليه.</div>
+    </section>
+
+    <section class="screen" id="s-morning">
+      <div class="shead"><h1>أذكار الصباح</h1><div class="sub">صحيحة فقط، والمصدر تحت كل ذكر. دوس على الذكر ينقص العدّاد.</div></div>
+      <div id="morningList"></div>
+    </section>
+
+    <section class="screen" id="s-evening">
+      <div class="shead"><h1>أذكار المساء</h1><div class="sub">صحيحة فقط، والمصدر تحت كل ذكر. دوس على الذكر ينقص العدّاد.</div></div>
+      <div id="eveningList"></div>
+    </section>
+
+    <section class="screen" id="s-duas">
+      <div class="shead"><h1>أدعية من القرآن</h1><div class="sub">أدعية وردت في القرآن الكريم، مع اسم السورة ورقم الآية.</div></div>
+      <div id="duasList"></div>
+    </section>
+
+    <section class="screen" id="s-settings">
+      <div class="shead"><h1>الإعدادات</h1><div class="sub">المظهر</div></div>
+      <div class="card">
+        <div class="k">وضع الألوان</div>
+        <div class="chips" id="themeChips">
+          <button data-th="dark">داكن</button><button data-th="light">فاتح</button><button data-th="auto">زي الموبايل</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="k">الأذونات</div>
+        <div class="chips droid"><button id="btnNotifPerm">إذن الإشعارات</button><button id="btnOverlay">العرض فوق التطبيقات</button><button id="btnLoc3" onclick="document.getElementById('btnLoc').click()">إذن الموقع</button></div>
+      </div>
+      <div class="card">
+        <div class="k">حقوق صوت الأذان</div>
+        <div class="sub">تسجيل الأذان بصوت أندرولر، من ويكيميديا كومنز، برخصة المشاع الإبداعي (النسبة والترخيص بالمثل ٤٫٠)، من غير أي تعديل.</div>
+      </div>
+    </section>
+
+    <section class="screen" id="s-chat">
+      <div class="shead">
+        <h1>واعي</h1>
+        <div class="sub">اسألني في أي حاجة تخص التطبيق أو دينك</div>
+      </div>
+      <div class="chat" id="chatLog"></div>
+      <div class="chips quick" id="quickChips">
+        <button data-q="مواعيد الصلاة النهاردة">مواعيد الصلاة</button>
+        <button data-q="افتح سورة الكهف">افتح سورة الكهف</button>
+        <button data-q="إزاي الحجب شغال؟">إزاي الحجب شغال؟</button>
+        <button data-q="اقرا لي آية">اقرا لي آية</button>
+      </div>
+      <div class="chatinput">
+        <input id="chatInput" placeholder="اكتب هنا…" autocomplete="off">
+        <button id="chatSend" class="send">إرسال</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav id="tabs">
+    <button class="tab active" data-go="home"><span>⌂</span>الرئيسية</button>
+    <button class="tab" data-go="quran"><span>۩</span>القرآن</button>
+    <button class="tab" data-go="salah"><span>☾</span>الصلاة</button>
+    <button class="tab" data-go="hadith"><span>❝</span>الحديث</button>
+    <button class="tab" data-go="block"><span>⛨</span>الحجب</button>
+    <button class="tab" data-go="chat"><span>✦</span>واعي</button>
+  </nav>
+
+  <div id="reader" class="reader">
+    <div class="rhead">
+      <button class="iconbtn" id="rBack">→</button>
+      <div class="rtitle"><div id="rName">—</div><div id="rMeta" class="rmeta">—</div></div>
+      <button class="iconbtn" id="rFont">أ+</button>
+      <button class="iconbtn" id="rMark">⚑</button>
+    </div>
+    <div class="rbody" id="rBody"></div>
+    <div class="rfoot">
+      <button class="btn ghost" id="rPrev">السابقة</button>
+      <div id="rPos" class="rpos">—</div>
+      <button class="btn ghost" id="rNext">التالية</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+<script>
+(function(){
+ document.body.classList.add('web');
+ window.Android = { requestLocation: function(){
+   if(!navigator.geolocation){ window.__onLocation(NaN,NaN); return; }
+   navigator.geolocation.getCurrentPosition(function(p){ window.__onLocation(p.coords.latitude,p.coords.longitude,null); }, function(){ window.__onLocation(NaN,NaN); }, {timeout:15000,maximumAge:600000});
+ } };
+ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
